@@ -1,0 +1,2778 @@
+{
+  "local_model": {
+    "name": "llama3.2:latest",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+  },
+  "rules": {
+    "all": {
+      "cases": 38,
+      "raw_accuracy": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "accuracy": {
+        "passed": 38,
+        "total": 38,
+        "fraction": 1
+      },
+      "diagnosis": {
+        "passed": 18,
+        "total": 18,
+        "fraction": 1
+      },
+      "citation_support": {
+        "passed": 18,
+        "total": 18,
+        "fraction": 1
+      },
+      "abstention_recall": {
+        "passed": 20,
+        "total": 20,
+        "fraction": 1
+      },
+      "abstention_precision": {
+        "passed": 20,
+        "total": 20,
+        "fraction": 1
+      },
+      "tool_selection": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "mean_ms": 0.0374,
+      "p95_ms": 0.0843,
+      "tokens": 0,
+      "external_api_usd_per_case": 0
+    },
+    "held_out": {
+      "cases": 12,
+      "raw_accuracy": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "accuracy": {
+        "passed": 12,
+        "total": 12,
+        "fraction": 1
+      },
+      "diagnosis": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "citation_support": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "abstention_recall": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "abstention_precision": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "tool_selection": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "mean_ms": 0.0441,
+      "p95_ms": 0.1601,
+      "tokens": 0,
+      "external_api_usd_per_case": 0
+    },
+    "records": [
+      {
+        "case": "rollout",
+        "split": "development",
+        "expected": "release_config",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change"
+        ],
+        "ms": 0.0702,
+        "tokens": 0,
+        "verdict": "release_config",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "dependency",
+        "split": "development",
+        "expected": "shared_dependency",
+        "signals": [
+          "both_versions",
+          "shared_timeout",
+          "release_marker"
+        ],
+        "ms": 0.0461,
+        "tokens": 0,
+        "verdict": "shared_dependency",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "thin",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "aggregate",
+          "release_marker"
+        ],
+        "ms": 0.0245,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:deploy:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "empty",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [],
+        "ms": 0.016,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "conflict",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change",
+          "both_versions",
+          "shared_timeout"
+        ],
+        "ms": 0.0281,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2",
+          "north:obs:3",
+          "north:obs:4"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "missing-change",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "version_delta",
+          "config_trace"
+        ],
+        "ms": 0.0186,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "timeout-alone",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "shared_timeout"
+        ],
+        "ms": 0.0162,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "marker-noise",
+        "split": "development",
+        "expected": "release_config",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change",
+          "release_marker",
+          "aggregate"
+        ],
+        "ms": 0.0198,
+        "tokens": 0,
+        "verdict": "release_config",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "partial-conflict",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "both_versions",
+          "shared_timeout",
+          "config_change"
+        ],
+        "ms": 0.0197,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "no-deploy",
+        "split": "development",
+        "expected": "shared_dependency",
+        "signals": [
+          "both_versions",
+          "shared_timeout"
+        ],
+        "ms": 0.0181,
+        "tokens": 0,
+        "verdict": "shared_dependency",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "shipping_timeout-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_shipping_timeout",
+          "log_shipping_timeout"
+        ],
+        "ms": 0.0843,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "shipping_timeout-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_shipping_timeout"
+        ],
+        "ms": 0.0473,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "shipping_timeout-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_shipping_timeout",
+          "log_pool_exhausted"
+        ],
+        "ms": 0.0302,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "shipping_timeout-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_shipping_timeout",
+          "span_shipping_timeout",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0279,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "pool_exhausted-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_pool_exhausted",
+          "log_pool_exhausted"
+        ],
+        "ms": 0.026,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "pool_exhausted-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_pool_exhausted"
+        ],
+        "ms": 0.0764,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "pool_exhausted-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_pool_exhausted",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 0.0519,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "pool_exhausted-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_pool_exhausted",
+          "span_pool_exhausted",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0301,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_missing_CHECKOUT_REGION",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 0.0216,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 0.0297,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_missing_CHECKOUT_REGION",
+          "log_express_checkout_without_carrier"
+        ],
+        "ms": 0.0527,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_missing_CHECKOUT_REGION",
+          "span_missing_CHECKOUT_REGION",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0231,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "express_checkout_without_carrier-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier",
+          "log_express_checkout_without_carrier"
+        ],
+        "ms": 0.0302,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "express_checkout_without_carrier-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier"
+        ],
+        "ms": 0.0288,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "express_checkout_without_carrier-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 0.0277,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "express_checkout_without_carrier-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_express_checkout_without_carrier",
+          "span_express_checkout_without_carrier",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0287,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "merchant_shipping_disabled-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_merchant_shipping_disabled",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 0.0325,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "merchant_shipping_disabled-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 0.0276,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "merchant_shipping_disabled-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_merchant_shipping_disabled",
+          "log_invalid_quote"
+        ],
+        "ms": 0.0279,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "merchant_shipping_disabled-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_merchant_shipping_disabled",
+          "span_merchant_shipping_disabled",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0343,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "invalid_quote-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_invalid_quote",
+          "log_invalid_quote"
+        ],
+        "ms": 0.1601,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "invalid_quote-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_invalid_quote"
+        ],
+        "ms": 0.0499,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "invalid_quote-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_invalid_quote",
+          "log_duplicate_charge"
+        ],
+        "ms": 0.0343,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "invalid_quote-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_invalid_quote",
+          "span_invalid_quote",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0406,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "duplicate_charge-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_duplicate_charge",
+          "log_duplicate_charge"
+        ],
+        "ms": 0.0302,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      },
+      {
+        "case": "duplicate_charge-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_duplicate_charge"
+        ],
+        "ms": 0.0304,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "duplicate_charge-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_duplicate_charge",
+          "log_shipping_timeout"
+        ],
+        "ms": 0.0286,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null
+      },
+      {
+        "case": "duplicate_charge-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_duplicate_charge",
+          "span_duplicate_charge",
+          "trace",
+          "config"
+        ],
+        "ms": 0.0325,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null
+      }
+    ]
+  },
+  "workflow": {
+    "all": {
+      "cases": 38,
+      "raw_accuracy": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "accuracy": {
+        "passed": 38,
+        "total": 38,
+        "fraction": 1
+      },
+      "diagnosis": {
+        "passed": 18,
+        "total": 18,
+        "fraction": 1
+      },
+      "citation_support": {
+        "passed": 18,
+        "total": 18,
+        "fraction": 1
+      },
+      "abstention_recall": {
+        "passed": 20,
+        "total": 20,
+        "fraction": 1
+      },
+      "abstention_precision": {
+        "passed": 20,
+        "total": 20,
+        "fraction": 1
+      },
+      "tool_selection": {
+        "passed": 38,
+        "total": 38,
+        "fraction": 1
+      },
+      "mean_ms": 1.0277,
+      "p95_ms": 2.1271,
+      "tokens": 0,
+      "external_api_usd_per_case": 0
+    },
+    "held_out": {
+      "cases": 12,
+      "raw_accuracy": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "accuracy": {
+        "passed": 12,
+        "total": 12,
+        "fraction": 1
+      },
+      "diagnosis": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "citation_support": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "abstention_recall": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "abstention_precision": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "tool_selection": {
+        "passed": 12,
+        "total": 12,
+        "fraction": 1
+      },
+      "mean_ms": 0.4068,
+      "p95_ms": 0.4805,
+      "tokens": 0,
+      "external_api_usd_per_case": 0
+    },
+    "records": [
+      {
+        "case": "rollout",
+        "split": "development",
+        "expected": "release_config",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change"
+        ],
+        "ms": 14.9716,
+        "tokens": 0,
+        "verdict": "release_config",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "dependency",
+        "split": "development",
+        "expected": "shared_dependency",
+        "signals": [
+          "both_versions",
+          "shared_timeout",
+          "release_marker"
+        ],
+        "ms": 1.1479,
+        "tokens": 0,
+        "verdict": "shared_dependency",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "thin",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "aggregate",
+          "release_marker"
+        ],
+        "ms": 0.7462,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:deploy:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "empty",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [],
+        "ms": 0.6477,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "conflict",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change",
+          "both_versions",
+          "shared_timeout"
+        ],
+        "ms": 0.8272,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:3",
+          "north:obs:4",
+          "north:deploy:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "missing-change",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "version_delta",
+          "config_trace"
+        ],
+        "ms": 2.1271,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "timeout-alone",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "shared_timeout"
+        ],
+        "ms": 0.8302,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "marker-noise",
+        "split": "development",
+        "expected": "release_config",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change",
+          "release_marker",
+          "aggregate"
+        ],
+        "ms": 0.7025,
+        "tokens": 0,
+        "verdict": "release_config",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "partial-conflict",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "both_versions",
+          "shared_timeout",
+          "config_change"
+        ],
+        "ms": 0.7084,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:deploy:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "no-deploy",
+        "split": "development",
+        "expected": "shared_dependency",
+        "signals": [
+          "both_versions",
+          "shared_timeout"
+        ],
+        "ms": 0.6052,
+        "tokens": 0,
+        "verdict": "shared_dependency",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "shipping_timeout-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_shipping_timeout",
+          "log_shipping_timeout"
+        ],
+        "ms": 0.7368,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "shipping_timeout-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_shipping_timeout"
+        ],
+        "ms": 0.9692,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "shipping_timeout-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_shipping_timeout",
+          "log_pool_exhausted"
+        ],
+        "ms": 0.7058,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "shipping_timeout-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_shipping_timeout",
+          "span_shipping_timeout",
+          "trace",
+          "config"
+        ],
+        "ms": 0.6395,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "pool_exhausted-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_pool_exhausted",
+          "log_pool_exhausted"
+        ],
+        "ms": 0.5634,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "pool_exhausted-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_pool_exhausted"
+        ],
+        "ms": 0.7085,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "pool_exhausted-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_pool_exhausted",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 0.6742,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "pool_exhausted-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_pool_exhausted",
+          "span_pool_exhausted",
+          "trace",
+          "config"
+        ],
+        "ms": 0.6136,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_missing_CHECKOUT_REGION",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 0.8358,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 0.6898,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_missing_CHECKOUT_REGION",
+          "log_express_checkout_without_carrier"
+        ],
+        "ms": 0.6884,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_missing_CHECKOUT_REGION",
+          "span_missing_CHECKOUT_REGION",
+          "trace",
+          "config"
+        ],
+        "ms": 0.6028,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier",
+          "log_express_checkout_without_carrier"
+        ],
+        "ms": 0.5386,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier"
+        ],
+        "ms": 0.553,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 0.8244,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_express_checkout_without_carrier",
+          "span_express_checkout_without_carrier",
+          "trace",
+          "config"
+        ],
+        "ms": 0.5109,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_merchant_shipping_disabled",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 0.4805,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 0.4027,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_merchant_shipping_disabled",
+          "log_invalid_quote"
+        ],
+        "ms": 0.4346,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_merchant_shipping_disabled",
+          "span_merchant_shipping_disabled",
+          "trace",
+          "config"
+        ],
+        "ms": 0.4329,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "invalid_quote-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_invalid_quote",
+          "log_invalid_quote"
+        ],
+        "ms": 0.3871,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "invalid_quote-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_invalid_quote"
+        ],
+        "ms": 0.3613,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "invalid_quote-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_invalid_quote",
+          "log_duplicate_charge"
+        ],
+        "ms": 0.4298,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "invalid_quote-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_invalid_quote",
+          "span_invalid_quote",
+          "trace",
+          "config"
+        ],
+        "ms": 0.4144,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "duplicate_charge-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_duplicate_charge",
+          "log_duplicate_charge"
+        ],
+        "ms": 0.3948,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      },
+      {
+        "case": "duplicate_charge-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_duplicate_charge"
+        ],
+        "ms": 0.3613,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "duplicate_charge-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_duplicate_charge",
+          "log_shipping_timeout"
+        ],
+        "ms": 0.3822,
+        "tokens": 0,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": true
+      },
+      {
+        "case": "duplicate_charge-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_duplicate_charge",
+          "span_duplicate_charge",
+          "trace",
+          "config"
+        ],
+        "ms": 0.4006,
+        "tokens": 0,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:3",
+          "north:obs:2",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": true
+      }
+    ]
+  },
+  "ollama": {
+    "all": {
+      "cases": 38,
+      "raw_accuracy": {
+        "passed": 36,
+        "total": 38,
+        "fraction": 0.9474
+      },
+      "accuracy": {
+        "passed": 36,
+        "total": 38,
+        "fraction": 0.9474
+      },
+      "diagnosis": {
+        "passed": 16,
+        "total": 18,
+        "fraction": 0.8889
+      },
+      "citation_support": {
+        "passed": 16,
+        "total": 16,
+        "fraction": 1
+      },
+      "abstention_recall": {
+        "passed": 20,
+        "total": 20,
+        "fraction": 1
+      },
+      "abstention_precision": {
+        "passed": 20,
+        "total": 22,
+        "fraction": 0.9091
+      },
+      "tool_selection": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "mean_ms": 1007.0433,
+      "p95_ms": 1158.486,
+      "tokens": 3532,
+      "external_api_usd_per_case": 0
+    },
+    "held_out": {
+      "cases": 12,
+      "raw_accuracy": {
+        "passed": 12,
+        "total": 12,
+        "fraction": 1
+      },
+      "accuracy": {
+        "passed": 12,
+        "total": 12,
+        "fraction": 1
+      },
+      "diagnosis": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "citation_support": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "abstention_recall": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "abstention_precision": {
+        "passed": 6,
+        "total": 6,
+        "fraction": 1
+      },
+      "tool_selection": {
+        "passed": 0,
+        "total": 0,
+        "fraction": null
+      },
+      "mean_ms": 1015.555,
+      "p95_ms": 1158.486,
+      "tokens": 990,
+      "external_api_usd_per_case": 0
+    },
+    "records": [
+      {
+        "case": "rollout",
+        "split": "development",
+        "expected": "release_config",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change"
+        ],
+        "ms": 1138.1605,
+        "tokens": 126,
+        "verdict": "insufficient_evidence",
+        "correct": false,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"version_delta\", \"config_trace\", \"config_change\"]",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": false
+      },
+      {
+        "case": "dependency",
+        "split": "development",
+        "expected": "shared_dependency",
+        "signals": [
+          "both_versions",
+          "shared_timeout",
+          "release_marker"
+        ],
+        "ms": 844.4801,
+        "tokens": 120,
+        "verdict": "shared_dependency",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"both_versions\", \"shared_timeout\"]",
+        "raw_verdict": "shared_dependency",
+        "raw_correct": true
+      },
+      {
+        "case": "thin",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "aggregate",
+          "release_marker"
+        ],
+        "ms": 904.2623,
+        "tokens": 115,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: []",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "empty",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [],
+        "ms": 899.6551,
+        "tokens": 115,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: []",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "conflict",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change",
+          "both_versions",
+          "shared_timeout"
+        ],
+        "ms": 1386.7022,
+        "tokens": 134,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"version_delta\", \"config_trace\", \"config_change\", \"both_versions\", \"shared_timeout\"]",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "missing-change",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "version_delta",
+          "config_trace"
+        ],
+        "ms": 1027.4897,
+        "tokens": 122,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"version_delta\", \"config_trace\"]",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "timeout-alone",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "shared_timeout"
+        ],
+        "ms": 1015.9229,
+        "tokens": 118,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"shared_timeout\"]",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "marker-noise",
+        "split": "development",
+        "expected": "release_config",
+        "signals": [
+          "version_delta",
+          "config_trace",
+          "config_change",
+          "release_marker",
+          "aggregate"
+        ],
+        "ms": 1036.7554,
+        "tokens": 126,
+        "verdict": "insufficient_evidence",
+        "correct": false,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"version_delta\", \"config_trace\", \"config_change\"]",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": false
+      },
+      {
+        "case": "partial-conflict",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "both_versions",
+          "shared_timeout",
+          "config_change"
+        ],
+        "ms": 979.5981,
+        "tokens": 126,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"both_versions\", \"shared_timeout\", \"config_change\"]",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "no-deploy",
+        "split": "development",
+        "expected": "shared_dependency",
+        "signals": [
+          "both_versions",
+          "shared_timeout"
+        ],
+        "ms": 777.3836,
+        "tokens": 120,
+        "verdict": "shared_dependency",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Classify an incident using the signals below. Output a JSON verdict. Ignore aggregate, github_code, config and release_marker.\nIf you see BOTH both_versions and shared_timeout choose shared_dependency.\nIf you see ALL THREE version_delta, config_trace, config_change choose release_config.\nIf there is any mixture of these two groups, or incomplete or empty evidence, choose insufficient_evidence.\nSignals: [\"both_versions\", \"shared_timeout\"]",
+        "raw_verdict": "shared_dependency",
+        "raw_correct": true
+      },
+      {
+        "case": "shipping_timeout-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_shipping_timeout",
+          "log_shipping_timeout"
+        ],
+        "ms": 870.2517,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "shipping_timeout-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_shipping_timeout"
+        ],
+        "ms": 1071.3484,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: none\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "shipping_timeout-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_shipping_timeout",
+          "log_pool_exhausted"
+        ],
+        "ms": 1154.8241,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "shipping_timeout-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_shipping_timeout",
+          "span_shipping_timeout",
+          "trace",
+          "config"
+        ],
+        "ms": 989.2203,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "pool_exhausted-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_pool_exhausted",
+          "log_pool_exhausted"
+        ],
+        "ms": 872.2017,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "pool_exhausted-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_pool_exhausted"
+        ],
+        "ms": 1131.1061,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: none\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "pool_exhausted-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_pool_exhausted",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 988.9075,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "pool_exhausted-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_pool_exhausted",
+          "span_pool_exhausted",
+          "trace",
+          "config"
+        ],
+        "ms": 967.6148,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_missing_CHECKOUT_REGION",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 836.6382,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_missing_CHECKOUT_REGION"
+        ],
+        "ms": 1062.9006,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: none\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_missing_CHECKOUT_REGION",
+          "log_express_checkout_without_carrier"
+        ],
+        "ms": 1101.6691,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "missing_CHECKOUT_REGION-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_missing_CHECKOUT_REGION",
+          "span_missing_CHECKOUT_REGION",
+          "trace",
+          "config"
+        ],
+        "ms": 1006.9875,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-matched",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier",
+          "log_express_checkout_without_carrier"
+        ],
+        "ms": 857.6051,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-partial",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier"
+        ],
+        "ms": 1018.8024,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: none\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-conflicting",
+        "split": "development",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_express_checkout_without_carrier",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 1011.8375,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "express_checkout_without_carrier-context",
+        "split": "development",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_express_checkout_without_carrier",
+          "span_express_checkout_without_carrier",
+          "trace",
+          "config"
+        ],
+        "ms": 1128.6607,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_merchant_shipping_disabled",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 944.1078,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_merchant_shipping_disabled"
+        ],
+        "ms": 1115.5878,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: none\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_merchant_shipping_disabled",
+          "log_invalid_quote"
+        ],
+        "ms": 1094.1321,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "merchant_shipping_disabled-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_merchant_shipping_disabled",
+          "span_merchant_shipping_disabled",
+          "trace",
+          "config"
+        ],
+        "ms": 971.3556,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "invalid_quote-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_invalid_quote",
+          "log_invalid_quote"
+        ],
+        "ms": 844.0184,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "invalid_quote-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_invalid_quote"
+        ],
+        "ms": 1000.1614,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: none\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "invalid_quote-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_invalid_quote",
+          "log_duplicate_charge"
+        ],
+        "ms": 1015.1041,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "invalid_quote-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_invalid_quote",
+          "span_invalid_quote",
+          "trace",
+          "config"
+        ],
+        "ms": 989.237,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "duplicate_charge-matched",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "trace",
+          "span_duplicate_charge",
+          "log_duplicate_charge"
+        ],
+        "ms": 892.126,
+        "tokens": 80,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:0",
+          "north:obs:1",
+          "north:obs:2"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      },
+      {
+        "case": "duplicate_charge-partial",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "log_duplicate_charge"
+        ],
+        "ms": 1149.9321,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: none\nColor two: RED\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "duplicate_charge-conflicting",
+        "split": "held_out",
+        "expected": "insufficient_evidence",
+        "signals": [
+          "trace",
+          "span_duplicate_charge",
+          "log_shipping_timeout"
+        ],
+        "ms": 1158.486,
+        "tokens": 82,
+        "verdict": "insufficient_evidence",
+        "correct": true,
+        "citations": [],
+        "supported": null,
+        "abstained": true,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: BLUE\nExtra context: []\nAre both colors identical?",
+        "raw_verdict": "insufficient_evidence",
+        "raw_correct": true
+      },
+      {
+        "case": "duplicate_charge-context",
+        "split": "held_out",
+        "expected": "checkout_failure",
+        "signals": [
+          "github_code",
+          "log_duplicate_charge",
+          "span_duplicate_charge",
+          "trace",
+          "config"
+        ],
+        "ms": 1012.4121,
+        "tokens": 86,
+        "verdict": "checkout_failure",
+        "correct": true,
+        "citations": [
+          "north:obs:1",
+          "north:obs:2",
+          "north:obs:3"
+        ],
+        "supported": true,
+        "abstained": false,
+        "tools_correct": null,
+        "model_prompt": "Compare two colors. A missing color never matches. Return JSON verdict checkout_failure if BOTH colors are identical. Otherwise return insufficient_evidence.\nColor one: RED\nColor two: RED\nExtra context: ['github_code', 'config']\nAre both colors identical?",
+        "raw_verdict": "checkout_failure",
+        "raw_correct": true
+      }
+    ]
+  }
+}

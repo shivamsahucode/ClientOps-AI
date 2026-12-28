@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClientOps | Investigation Console</title>
+<link rel="stylesheet" href="/console/style.css">
+<script defer src="/console/app.js"></script>
+<script defer src="/console/reviews.js"></script>
+</head>
+<body>
+<header><strong>ClientOps</strong><span>Investigation console</span><a href="/docs">API docs</a></header>
+<main>
+<p class="tag">LOCAL DEMO · SYNTHETIC DATA</p>
+<h1>Investigate a checkout incident</h1>
+<p class="intro">Investigate a checkout trace or replay a sample case.</p>
+<div id="signin" hidden><a href="/auth/login">Sign in with Keycloak</a>
+<form action="/auth/logout" method="post"><button>End local session</button></form></div>
+<details id="reviews" hidden>
+<summary>Patch review queue</summary>
+<p id="review-status" role="status"></p>
+<div class="review-actions"><button id="refresh" type="button">Refresh queue</button><button id="older" type="button" hidden>Older patches</button></div>
+<div id="queue"></div>
+<article id="inspection" hidden>
+<h2 id="review-title"></h2>
+<p id="risk"></p>
+<div id="review-content"></div>
+<form id="decision" hidden>
+<label>Review note<textarea maxlength="800" rows="3" id="reason" placeholder="Required for rejection, revision or escalation"></textarea></label>
+<div class="review-actions">
+<button value="escalated">Escalate</button>
+<button value="revision_requested">Request revision</button>
+<button value="rejected">Reject</button>
+<button value="approved">Approve and create draft PR</button>
+<button value="retry">Retry draft creation</button>
+</div>
+</form>
+<p id="review-outcome" role="status"></p>
+</article>
+</details>
+<form id="case-form">
+<label id="demo-token">Local bearer token <input type="password" id="token" required autocomplete="off" placeholder="Copy from the server terminal"></label>
+<label>Evidence source
+<select id="scenario"><option value="release">New version fails</option><option value="dependency">Both versions fail</option><option value="thin">Incomplete telemetry</option><option value="live">Live checkout trace</option></select>
+</label>
+<label id="trace-label" hidden>Checkout trace ID<input id="trace" disabled pattern="[0-9a-f]{32}" maxlength="32" placeholder="32 lowercase hexadecimal characters"></label>
+<label>Customer ticket<textarea id="ticket" required maxlength="1500" rows="3">Checkout errors began after the deploy. Please investigate.</textarea></label>
+<button id="run" type="submit">Start investigation</button>
+<p id="status" aria-live="polite"></p>
+</form>
+<section id="result" hidden>
+<h2 id="verdict"></h2>
+<p id="explain"></p>
+<p><b>Next check:</b> <span id="next"></span></p>
+<div class="layout">
+<article><h3>Evidence</h3><ul id="evidence"></ul></article>
+<article><h3>Investigation timeline</h3><ol id="timeline"></ol></article>
+<article><h3>Customer update · draft only</h3><p id="draft"></p></article>
+<article><h3>Decision comparison</h3><p id="comparison"></p><p id="timing"></p></article>
+</div>
+<article id="engineering" hidden>
+<h3>Sandbox verification</h3>
+<p>Reproduce the failure and test a proposed fix in disposable containers. The running checkout stays unchanged.</p>
+<button type="button" id="verify">Generate and verify patch</button>
+<p id="qa-status" aria-live="polite"></p>
+<pre id="qa-detail"></pre>
+</article>
+</section>
+</main>
+</body>
+</html>

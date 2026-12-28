@@ -1,0 +1,235 @@
+{
+  "realm": "clientops",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "verifyEmail": true,
+  "resetPasswordAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "smtpServer": {"host":"mailpit","port":"1025","from":"accounts@clientops.invalid","fromDisplayName":"ClientOps","auth":"false","ssl":"false","starttls":"false"},
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 600,
+  "roles": {
+    "realm": [
+      {
+        "name": "investigator"
+      },
+      {
+        "name": "support"
+      },
+      {
+        "name": "auditor"
+      },
+      {
+        "name": "admin"
+      },
+      {
+        "name": "reviewer"
+      },
+      {
+        "name": "approver"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "north"
+    },
+    {
+      "name": "south"
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "clientops-console",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:8000/auth/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "tenant",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "tenants",
+            "full.path": "false",
+            "access.token.claim": "true",
+            "id.token.claim": "true"
+          }
+        },
+        {
+          "name": "api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "clientops-api",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121410",
+      "username": "north-investigator",
+      "email": "north-investigator@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "north-investigator",
+      "enabled": true,
+      "groups": [
+        "/north"
+      ],
+      "realmRoles": [
+        "investigator"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_NORTH_INVESTIGATOR}"
+        }
+      ]
+    },
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121411",
+      "username": "north-support",
+      "email": "north-support@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "north-support",
+      "enabled": true,
+      "groups": [
+        "/north"
+      ],
+      "realmRoles": [
+        "support"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_NORTH_SUPPORT}"
+        }
+      ]
+    },
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121412",
+      "username": "north-auditor",
+      "email": "north-auditor@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "north-auditor",
+      "enabled": true,
+      "groups": [
+        "/north"
+      ],
+      "realmRoles": [
+        "auditor"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_NORTH_AUDITOR}"
+        }
+      ]
+    },
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121413",
+      "username": "south-investigator",
+      "email": "south-investigator@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "south-investigator",
+      "enabled": true,
+      "groups": [
+        "/south"
+      ],
+      "realmRoles": [
+        "investigator"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_SOUTH_INVESTIGATOR}"
+        }
+      ]
+    },
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121414",
+      "username": "north-admin",
+      "email": "north-admin@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "north-admin",
+      "enabled": true,
+      "groups": [
+        "/north"
+      ],
+      "realmRoles": [
+        "admin"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_NORTH_ADMIN}"
+        }
+      ]
+    },
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121415",
+      "username": "north-reviewer",
+      "email": "north-reviewer@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "north-reviewer",
+      "enabled": true,
+      "groups": [
+        "/north"
+      ],
+      "realmRoles": [
+        "reviewer"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_NORTH_REVIEWER}"
+        }
+      ]
+    },
+    {
+      "id": "b9351fe0-96ee-412c-b575-0b3fa0121416",
+      "username": "north-approver",
+      "email": "north-approver@example.invalid",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "north-approver",
+      "enabled": true,
+      "groups": [
+        "/north"
+      ],
+      "realmRoles": [
+        "approver"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "temporary": false,
+          "value": "${KC_NORTH_APPROVER}"
+        }
+      ]
+    }
+  ]
+}

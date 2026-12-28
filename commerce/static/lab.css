@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1a2a3e;font:16px/1.5 system-ui,sans-serif}
+header{background:#152538;color:#a6b7c8}
+nav,main{width:min(1110px,92%);margin:auto}
+nav{display:flex;align-items:center;gap:14px;height:66px;font-size:14px}
+nav strong{font-size:19px;color:white}nav span,a{color:#85ebcd}a{margin-left:auto;text-decoration:none}
+main{padding:38px 0}small{font-weight:700;color:#126b60;letter-spacing:.12em;font-size:11px}
+h1{font-size:clamp(32px,4vw,44px);letter-spacing:-.045em;margin:5px 0}
+p{color:#59697a;margin:0 0 20px}
+h2{font-size:19px;margin:0 0 20px}h3{font-size:15px;margin:22px 0 8px}
+.grid,.pair{display:grid;gap:20px;grid-template-columns:minmax(320px,36%) 1fr;align-items:start}
+.grid{margin-top:28px}.pair{grid-template-columns:1fr 1fr;gap:12px}
+form,section{border:1px solid #dce3eb;background:white;border-radius:14px;padding:25px;min-width:0}
+label{display:block;font-weight:600;font-size:14px}
+input,select,button{display:block;width:100%;font:inherit;font-weight:450;padding:12px;border:1px solid #cbd5de;border-radius:7px;margin:6px 0 16px;background:white;color:inherit}
+form p{overflow-wrap:anywhere;font-size:13px;margin:-6px 0 20px}
+button{background:#086c61;color:white;border:0;font-weight:650;cursor:pointer}
+button:disabled{opacity:.55}#notice{margin:0;color:#904025}
+#placeholder{text-align:center;padding:110px 12%;border:1px dashed #ccd6e2;border-radius:10px}
+#placeholder p{font-size:14px;margin:10px 0}
+#outcome{padding:12px;border-radius:7px;font-weight:650;background:#e1f8ee;color:#155a46}
+#outcome.failed{background:#fff0e7;color:#953c17}
+dl{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:13px}
+dd,li span{margin:0;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+ol,ul{list-style:none;padding:0;margin:0}
+li{border-top:1px solid #e5ebef;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
+li b{display:inline-block;width:118px;color:#086c61}
+li span{display:block;color:#607186;margin-top:3px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}#placeholder{padding:38px 10%}main{padding:20px 0}}

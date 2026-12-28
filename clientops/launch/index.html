@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClientOps · Self-hosted incident investigation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 32px;
+      }
+      body {
+        margin: 0;
+        background: #f7f8fd;
+        color: #17203d;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      main,
+      nav,
+      footer {
+        width: min(1120px, 90%);
+        margin: auto;
+      }
+      nav,
+      footer,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      nav,
+      footer {
+        padding: 25px 0;
+      }
+      nav b {
+        font-size: 22px;
+        margin-right: auto;
+      }
+      nav b span,
+      small {
+        color: #5844dc;
+      }
+      a {
+        color: #4933bd;
+        text-decoration: none;
+        font-weight: 620;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .hero,
+      .pair {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      .hero {
+        padding: 80px 0 96px;
+      }
+      small {
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        font-size: 12px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.13;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(38px, 5.2vw, 72px);
+        margin: 20px 0;
+      }
+      h2 {
+        font-size: clamp(28px, 3.4vw, 42px);
+        margin: 10px 0 30px;
+      }
+      h3 {
+        font-size: 22px;
+      }
+      p {
+        color: #485573;
+      }
+      .hero p {
+        max-width: 46ch;
+        font-size: 18px;
+      }
+      .cta {
+        background: #5341d8;
+        color: white;
+        padding: 13px 20px;
+        border-radius: 10px;
+        display: inline-block;
+      }
+      .actions {
+        margin-top: 30px;
+      }
+      .trace {
+        padding: 32px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #1c2543, #2e2659);
+        color: white;
+        box-shadow: 0 22px 50px #2d256825;
+      }
+      .trace small {
+        color: #bcb6ff;
+      }
+      .trace ol {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0;
+      }
+      .trace li {
+        padding: 9px 0 22px 26px;
+        position: relative;
+        border-left: 1px solid #645f94;
+        margin-left: 6px;
+      }
+      .trace li:before {
+        content: "";
+        border: 3px solid #ada6ff;
+        background: #29264f;
+        position: absolute;
+        left: -7px;
+        top: 14px;
+        border-radius: 50%;
+        width: 7px;
+        height: 7px;
+      }
+      .trace li:last-child {
+        border: none;
+        padding-bottom: 0;
+      }
+      .trace div {
+        padding: 16px;
+        background: #ffffff10;
+        border-radius: 10px;
+        color: #a3f2dd;
+      }
+      section:not(.hero) {
+        border-top: 1px solid #d8ddeb;
+        padding: 56px 0;
+      }
+      .pair {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 28px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      video {
+        width: 100%;
+        display: block;
+        border-radius: 14px;
+        background: #192042;
+        aspect-ratio: 1360/1060;
+      }
+      figcaption {
+        margin-top: 16px;
+        font-weight: 650;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 18px 10px;
+        border-bottom: 1px solid #d8ddeb;
+        text-align: left;
+        vertical-align: top;
+      }
+      details {
+        background: white;
+        padding: 20px;
+        border: 1px solid #dde1ee;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+      }
+      summary {
+        font-size: 18px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      code {
+        color: #4536a0;
+      }
+      pre {
+        background: #171d36;
+        color: white;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 18px;
+        border-radius: 10px;
+      }
+      footer {
+        border-top: 1px solid #dde1ee;
+      }
+      @media (max-width: 760px) {
+        .hero,
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .hero {
+          padding: 34px 0 50px;
+        }
+        nav {
+          gap: 13px;
+          font-size: 14px;
+        }
+        nav b {
+          width: 100%;
+        }
+        .trace {
+          padding: 23px;
+        }
+        td,
+        th {
+          padding: 12px 4px;
+          font-size: 14px;
+        }
+        table {
+          table-layout: fixed;
+          overflow-wrap: anywhere;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b><span>◇</span> ClientOps</b><a href="#demos">Demos</a
+      ><a href="#guide">Guides</a><a href="#privacy">Privacy</a
+      ><a href="/">Workspace ↗</a>
+    </nav>
+    <main>
+      <section class="hero">
+        <div>
+          <small>SELF-HOSTED INCIDENT OPERATIONS</small>
+          <h1>Find the cause behind a failed request.</h1>
+          <p>
+            Follow a customer report through traces, deployment changes and
+            code. Review the evidence with your team before approving a fix.
+          </p>
+          <div class="actions">
+            <a class="cta" href="/auth/login">Sign in to ClientOps →</a
+            ><a href="#guide">Set up a pilot</a>
+          </div>
+        </div>
+        <div class="trace">
+          <small>CHECKOUT LAB · EXAMPLE TRACE</small>
+          <h3>Customer cannot complete checkout</h3>
+          <ol>
+            <li>Payment API returns HTTP 500</li>
+            <li>Database connection times out</li>
+            <li>Connection pool reaches its limit</li>
+          </ol>
+          <div>
+            Probable cause<br /><strong
+              >Deployment reduced the pool from 4 to 1</strong
+            >
+          </div>
+        </div>
+      </section>
+      <section id="demos">
+        <small>WORKSPACE TOUR</small>
+        <h2>From first login to first review</h2>
+        <div class="pair">
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              src="/launch/setup.webm"
+              aria-label="Set up a workspace"
+            ></video>
+            <figcaption>01 · Create a workspace</figcaption>
+            <p>
+              Choose New organization, name the workspace and open New incident
+              from Overview.
+            </p>
+          </figure>
+          <figure>
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              src="/launch/review.webm"
+              aria-label="Investigate a sample release"
+            ></video>
+            <figcaption>02 · Review a release incident</figcaption>
+            <p>
+              Open the case, select Start investigation, then check the verdict
+              against its evidence. Both clips use synthetic data.
+            </p>
+          </figure>
+        </div>
+      </section>
+      <section>
+        <small>FEATURE COMPARISON</small>
+        <h2>Choose how to evaluate ClientOps</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Local examples</th>
+              <th>Connected workspace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Evidence</th>
+              <td>Simulated releases and sample HTTP faults</td>
+              <td>Scoped OTLP telemetry and alerts from your services</td>
+            </tr>
+            <tr>
+              <th>Source code</th>
+              <td>Local Git copies of three sample apps</td>
+              <td>Authorized repositories with read access</td>
+            </tr>
+            <tr>
+              <th>Fix review</th>
+              <td>Local patch and replay checks</td>
+              <td>
+                Dedicated sandbox and a human-approved GitHub draft PR with
+                separate credentials
+              </td>
+            </tr>
+            <tr>
+              <th>Infrastructure</th>
+              <td>Existing machine and Docker</td>
+              <td>Your host, DNS, TLS, backups and optional local models</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="guide">
+        <small>OPERATOR HANDBOOK</small>
+        <h2>Run your own pilot</h2>
+        <details open>
+          <summary>Install on a Linux host</summary>
+          <p>
+            Use a reviewed project checkout, Docker Engine, Compose 2.24 or
+            later, Bash, OpenSSL, Python 3.10+ and Python cryptography. From the
+            repository root run
+          </p>
+          <pre>
+bash deploy/install.sh
+python3 deploy/manage.py health</pre>
+          <p>
+            Accept the loopback HTTPS origin for local use. Verify the
+            self-signed certificate against deploy/state/tls/fullchain.pem. For
+            a shared installation configure a trusted certificate, DNS and a
+            restricted bind address using docs/self-hosting.md. Keep
+            deploy/state private. The first build may download images and
+            dependencies.
+          </p>
+        </details>
+        <details>
+          <summary>Onboard a company and run a sample</summary>
+          <p>
+            Retrieve CLIENTOPS_FIRST_PASSWORD privately from deploy/state/env.
+            Sign in as pilot-owner, change the password and enroll an
+            authenticator. Select New organization and choose a workspace name.
+            Existing members should use their invitation instead.
+          </p>
+          <p>
+            Open Overview → Company setup. Register an application and a staging
+            service. Create the sample incident, start the investigation and
+            verify its reviewed verdict. The sample runs separately from your
+            staging service.
+          </p>
+          <p>
+            For independent HTTP examples run
+            <code>python deploy/pilots.py</code> with the dependencies in
+            docs/pilot-testing.md. The examples cover Express tasks, Spring Boot
+            inventory and FastAPI booking. Run
+            <code>python deploy/checkout_pilot.py</code> for the isolated
+            checkout lab.
+          </p>
+        </details>
+        <details>
+          <summary>Administer access and backups</summary>
+          <p>
+            Use Settings to review membership, invite colleagues after
+            configuring SMTP and assign the minimum role needed. Keep reviewers
+            and approvers separate. Configure read-only connections under
+            Integrations. Generate a staging telemetry token in Applications and
+            revoke it after testing. Review customer feedback in Settings.
+          </p>
+          <p>
+            Plan downtime for backups. Keep the backup key and private state
+            separate from off-host archives. Replace STAMP with a real backup
+            directory name.
+          </p>
+          <pre>
+python3 deploy/manage.py backup
+python3 deploy/backup.py drill --archive deploy/backups/STAMP</pre>
+          <p>
+            Follow docs/self-hosting.md for upgrades and disaster recovery.
+            Record recovery results before switching traffic.
+          </p>
+        </details>
+        <details>
+          <summary>Use the HTTP API</summary>
+          <p>
+            Send JSON over HTTPS from the same origin with an authenticated
+            browser session. Mutations require the correct Origin header. Access
+            depends on workspace roles. The following example runs from the
+            signed-in dashboard’s browser console using synthetic data.
+          </p>
+          <pre>
+const response = await fetch("/incidents", {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({scenario:"release", ticket:"Sample release"})
+})
+console.log(response.status, await response.json())</pre>
+          <p>
+            Expect 201 and an id. POST an empty JSON object to
+            <code>/incidents/{id}/investigate</code> and poll
+            <code>GET /incidents/{id}</code> until reviewed or failed. GET
+            /dashboard returns workspace totals. GET /applications lists
+            registered services.
+          </p>
+          <p>
+            POST /product-feedback accepts category (setup, investigation or
+            other), integer rating 1–5 and message up to 1,000 characters.
+            Administrators can GET /product-feedback?offset=0 and POST
+            /product-feedback/{id}/review. For automatic intake, POST OTLP JSON
+            or protobuf to /v1/traces, /v1/logs or /v1/metrics with a scoped
+            Bearer token. See docs/telemetry.md for payloads.
+          </p>
+          <p>
+            401 means authentication is missing or expired. Check roles for 403,
+            the workspace and record ID for 404, duplicate names for 409 and
+            request fields for 422. Back off on 429.
+          </p>
+        </details>
+        <details>
+          <summary>Troubleshoot a pilot</summary>
+          <p>
+            For a failed login check the configured origin, certificate, machine
+            clock and identity service. For a queued incident run
+            <code>python3 deploy/manage.py health</code> and inspect worker and
+            Temporal health. For missing alerts verify the service, environment,
+            token and failed trace status. For a missing model check the local
+            Ollama endpoint and installed model.
+          </p>
+          <p>
+            Use Settings → Product feedback for usability issues. Remove
+            credentials, personal information and raw logs. Submit security
+            incidents directly to your operator.
+          </p>
+        </details>
+      </section>
+      <section id="privacy">
+        <small>DATA HANDLING</small>
+        <h2>What stays on your host?</h2>
+        <p>
+          PostgreSQL stores workspace membership, incident records, retained
+          telemetry, reviews and feedback. Keycloak manages login and MFA.
+          Temporal keeps workflow history. Administrators can read feedback in
+          their workspace. The feedback form does not send submissions to the
+          software developer. Access logs can identify account activity.
+        </p>
+        <p>
+          Connected repositories, SMTP, notification routes and configured
+          inference endpoints may exchange data outside the host. Review
+          destinations and payloads before connecting them. These videos load
+          locally. Never paste credentials or personal customer records into
+          reports.
+        </p>
+        <p>
+          Set retention and deletion procedures with your administrator before
+          onboarding users. Include logs, workflow history and backup copies.
+          Feedback is retained until an operator removes it under the company
+          policy. Contact your workspace administrator for access or deletion
+          requests.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <b>ClientOps</b><a href="/">Open workspace</a
+      ><a href="#guide">Operator handbook</a>
+    </footer>
+  </body>
+</html>

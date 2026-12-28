@@ -1,0 +1,117 @@
+name: clientops-commerce
+x-app: &app
+  image: clientops-commerce:local
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    commerce-db:
+      condition: service_healthy
+    telemetry:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+    interval: 10s
+    timeout: 4s
+    retries: 12
+    start_period: 8s
+  environment: &common
+    PGPASSWORD: ${COMMERCE_PG_PASSWORD:?Run python -m clientops.dbconfig}
+    PGHOST: commerce-db
+    PGUSER: commerce
+    PGDATABASE: commerce
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://telemetry:4318
+    OTEL_METRIC_EXPORT_INTERVAL: 5000
+    OTEL_BSP_SCHEDULE_DELAY: 500
+    OTEL_BLRP_SCHEDULE_DELAY: 500
+services:
+  commerce-db:
+    image: clientops-database:phase37
+    build: {context: ./deploy/images, target: database}
+    pull_policy: build
+    environment:
+      POSTGRES_USER: commerce_owner
+      POSTGRES_DB: commerce
+      POSTGRES_PASSWORD: ${COMMERCE_PG_OWNER:?Run python -m clientops.dbconfig}
+      APP_PASSWORD: ${COMMERCE_PG_PASSWORD}
+    volumes:
+      - orders:/var/lib/postgresql/data
+      - ./commerce/schema.sql:/docker-entrypoint-initdb.d/01-commerce.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "commerce_owner", "-d", "commerce"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  telemetry:
+    image: clientops-observability:phase37
+    build: {context: ./deploy/images, target: observability}
+    pull_policy: build
+    volumes:
+      - ./commerce/grafana/dashboard.json:/otel-lgtm/commerce.json:ro
+      - ./commerce/grafana/provider.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/commerce.yaml:ro
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 4s
+      timeout: 3s
+      retries: 45
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SECURITY_ADMIN_PASSWORD: ${COMMERCE_GRAFANA_PASSWORD:?Run python -m clientops.dbconfig}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    ports:
+      - "127.0.0.1:${COMMERCE_GRAFANA_PORT:-13000}:3000"
+  workspace-schema:
+    image: clientops-database:phase37
+    build: {context: ./deploy/images, target: database}
+    pull_policy: build
+    depends_on:
+      commerce-db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${COMMERCE_PG_OWNER}
+    volumes:
+      - ./commerce/workspaces.sql:/workspaces.sql:ro
+    command: ["psql", "-X", "-v", "ON_ERROR_STOP=1", "-h", "commerce-db", "-U", "commerce_owner", "-d", "commerce", "-f", "/workspaces.sql"]
+  gateway:
+    <<: *app
+    depends_on:
+      workspace-schema:
+        condition: service_completed_successfully
+      telemetry:
+        condition: service_healthy
+    build:
+      context: ./commerce
+      args:
+        GIT_SHA: ${COMMERCE_GIT_SHA:-}
+    ports:
+      - "127.0.0.1:${COMMERCE_PORT:-19000}:8080"
+    environment:
+      <<: *common
+      SERVICE: gateway
+      WORKSPACE_KEY: ${COMMERCE_WORKSPACE_KEY:?Run python -m clientops.dbconfig}
+      NORTH_KEY: ${COMMERCE_NORTH_KEY:?Run python -m clientops.dbconfig}
+      SOUTH_KEY: ${COMMERCE_SOUTH_KEY:?Run python -m clientops.dbconfig}
+  checkout:
+    <<: *app
+    environment:
+      <<: *common
+      SERVICE: checkout
+      CHECKOUT_REGION: IN
+  inventory:
+    <<: *app
+    environment:
+      <<: *common
+      SERVICE: inventory
+  shipping:
+    <<: *app
+    environment:
+      <<: *common
+      SERVICE: shipping
+  payment:
+    <<: *app
+    environment:
+      <<: *common
+      SERVICE: payment
+volumes:
+  orders:

@@ -1,0 +1,126 @@
+name: clientops-phase2
+services:
+  identity-db:
+    image: clientops-database:phase37
+    build: {context: ./deploy/images, target: database}
+    pull_policy: build
+    environment:
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD:?Run python -m clientops.dbconfig}
+    volumes:
+      - identitydata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "keycloak"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  mailpit:
+    image: clientops-mail:phase37
+    build: {context: ./deploy/images, target: mail}
+    pull_policy: build
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-18025}:8025"
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-11025}:1025"
+    environment:
+      MP_MAX_MESSAGES: "100"
+  keycloak:
+    depends_on:
+      identity-db:
+        condition: service_healthy
+    image: clientops-identity:phase37
+    build: {context: ./deploy/images, target: identity}
+    pull_policy: build
+    command: ["start-dev", "--import-realm"]
+    ports:
+      - "127.0.0.1:${KEYCLOAK_PORT:-18080}:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: clientops-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?Run python -m clientops.dbconfig}
+      KC_HEALTH_ENABLED: "true"
+      KC_HTTP_HOST: "0.0.0.0"
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://identity-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+      KC_NORTH_INVESTIGATOR: ${KC_NORTH_INVESTIGATOR:?Run python -m clientops.dbconfig}
+      KC_NORTH_SUPPORT: ${KC_NORTH_SUPPORT:?Run python -m clientops.dbconfig}
+      KC_NORTH_AUDITOR: ${KC_NORTH_AUDITOR:?Run python -m clientops.dbconfig}
+      KC_SOUTH_INVESTIGATOR: ${KC_SOUTH_INVESTIGATOR:?Run python -m clientops.dbconfig}
+      KC_NORTH_ADMIN: ${KC_NORTH_ADMIN:?Run python -m clientops.dbconfig}
+      KC_NORTH_REVIEWER: ${KC_NORTH_REVIEWER:?Run python -m clientops.dbconfig}
+      KC_NORTH_APPROVER: ${KC_NORTH_APPROVER:?Run python -m clientops.dbconfig}
+    volumes:
+      - ./security/clientops-realm.json:/opt/keycloak/data/import/clientops-realm.json:ro
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+  opa:
+    image: openpolicyagent/opa:1.23.3
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--authorization=basic", "/policies"]
+    ports:
+      - "127.0.0.1:${OPA_PORT:-18181}:8181"
+    volumes:
+      - ./security/policies:/policies:ro
+    healthcheck:
+      test: ["CMD", "/opa", "check", "/policies"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  db:
+    image: clientops-database:phase37
+    build: {context: ./deploy/images, target: database}
+    pull_policy: build
+    environment:
+      POSTGRES_DB: clientops
+      POSTGRES_USER: clientops_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python -m clientops.dbconfig}
+    ports:
+      - "127.0.0.1:${CLIENTOPS_DB_PORT:-15432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clientops_owner -d clientops"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  temporal-db:
+    image: clientops-database:phase37
+    build: {context: ./deploy/images, target: database}
+    pull_policy: build
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: ${TEMPORAL_DB_PASSWORD:?Run python -m clientops.dbconfig}
+    volumes:
+      - temporaldata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "temporal"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  temporal:
+    image: clientops-temporal:phase37
+    build: {context: ./deploy/images, target: temporal}
+    pull_policy: build
+    depends_on:
+      temporal-db:
+        condition: service_healthy
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_SEEDS: temporal-db
+      POSTGRES_USER: temporal
+      POSTGRES_PWD: ${TEMPORAL_DB_PASSWORD:?Run python -m clientops.dbconfig}
+    ports:
+      - "127.0.0.1:${TEMPORAL_PORT:-7233}:7233"
+    healthcheck:
+      test: ["CMD-SHELL", "temporal operator namespace describe -n default --address $$(hostname -i):7233"]
+      interval: 4s
+      timeout: 6s
+      retries: 30
+volumes:
+  identitydata:
+  temporaldata:
+  pgdata:

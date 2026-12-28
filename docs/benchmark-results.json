@@ -1,0 +1,70 @@
+[
+  {
+    "fixture": "release",
+    "expected": "release_config",
+    "provisional": "release_config",
+    "review": "release_config",
+    "baseline": "release_config",
+    "review_citations": [
+      "north:obs:0",
+      "north:obs:1",
+      "north:deploy:2"
+    ],
+    "baseline_citations": [
+      "north:obs:0",
+      "north:obs:1",
+      "north:deploy:2"
+    ],
+    "review_pass": true,
+    "baseline_pass": true,
+    "workflow_ms": 1572.05,
+    "critic_rpc_ms": 25.55,
+    "baseline_compute_ms": 0.0286,
+    "a2a_calls": 4,
+    "mcp_calls": 2
+  },
+  {
+    "fixture": "dependency",
+    "expected": "shared_dependency",
+    "provisional": "release_config",
+    "review": "shared_dependency",
+    "baseline": "shared_dependency",
+    "review_citations": [
+      "north:obs:0",
+      "north:obs:1"
+    ],
+    "baseline_citations": [
+      "north:obs:0",
+      "north:obs:1"
+    ],
+    "review_pass": true,
+    "baseline_pass": true,
+    "workflow_ms": 1073.87,
+    "critic_rpc_ms": 36.54,
+    "baseline_compute_ms": 0.0246,
+    "a2a_calls": 4,
+    "mcp_calls": 2
+  },
+  {
+    "fixture": "thin",
+    "expected": "insufficient_evidence",
+    "provisional": "release_config",
+    "review": "insufficient_evidence",
+    "baseline": "insufficient_evidence",
+    "review_citations": [
+      "north:obs:0",
+      "north:deploy:1"
+    ],
+    "baseline_citations": [
+      "north:obs:0",
+      "north:deploy:1"
+    ],
+    "review_pass": true,
+    "baseline_pass": true,
+    "workflow_ms": 849.99,
+    "critic_rpc_ms": 19.76,
+    "baseline_compute_ms": 0.0263,
+    "a2a_calls": 4,
+    "mcp_calls": 2
+  }
+]

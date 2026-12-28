@@ -1,0 +1,141 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "checkout"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "22222222222222222222222222222222",
+              "spanId": "1111111111111111",
+              "startTimeUnixNano": "1800000000000000001",
+              "endTimeUnixNano": "1800000000999999999",
+              "status": {
+                "code": 2
+              },
+              "attributes": [
+                {
+                  "key": "clientops.operation",
+                  "value": {
+                    "stringValue": "checkout"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "payment"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "22222222222222222222222222222222",
+              "spanId": "2222222222222222",
+              "startTimeUnixNano": "1800000000000000002",
+              "endTimeUnixNano": "1800000000999999998",
+              "status": {
+                "code": 2
+              },
+              "parentSpanId": "1111111111111111",
+              "attributes": [
+                {
+                  "key": "clientops.operation",
+                  "value": {
+                    "stringValue": "payment"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "500"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "payment"
+            }
+          },
+          {
+            "key": "clientops.previous_pool_limit",
+            "value": {
+              "intValue": "40"
+            }
+          },
+          {
+            "key": "clientops.deployed_ns",
+            "value": {
+              "intValue": "1799999400000000000"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "22222222222222222222222222222222",
+              "spanId": "3333333333333333",
+              "startTimeUnixNano": "1800000000000000003",
+              "endTimeUnixNano": "1800000000999999997",
+              "status": {
+                "code": 2
+              },
+              "parentSpanId": "2222222222222222",
+              "attributes": [
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "db.connection.timeout"
+                  }
+                },
+                {
+                  "key": "clientops.pool_limit",
+                  "value": {
+                    "intValue": "10"
+                  }
+                },
+                {
+                  "key": "clientops.pool_in_use",
+                  "value": {
+                    "intValue": "10"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

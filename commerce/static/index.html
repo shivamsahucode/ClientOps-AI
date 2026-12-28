@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout lab · ClientOps</title>
+  <link rel="stylesheet" href="/static/lab.css"><script defer src="/static/lab.js"></script>
+</head>
+<body>
+<header><nav><strong><span>▰</span> ClientOps</strong> / Commerce <a href="/docs">API docs ↗</a></nav></header>
+<main>
+  <small>LOCAL DEMO &nbsp; / &nbsp; SYNTHETIC PAYMENTS</small>
+  <h1>Checkout lab</h1>
+  <p>Run an order through five services. Compare releases or inspect a failed request.</p>
+  <div class="grid">
+  <form id="order">
+    <h2>New checkout</h2>
+    <label>Tenant key<input id="key" type="password" required autocomplete="off" placeholder="Paste a commerce key"></label>
+    <p>Use COMMERCE_NORTH_KEY or COMMERCE_SOUTH_KEY from your local .env file.</p>
+    <label>Scenario<select id="fault">
+      <option value="none">Healthy checkout</option>
+      <option value="INC-001">001 · Missing configuration</option>
+      <option value="INC-002">002 · Shipping timeout</option>
+      <option value="INC-003">003 · Connection pool full</option>
+      <option value="INC-004">004 · Feature flag drift</option>
+      <option value="INC-005">005 · Duplicate payment</option>
+      <option value="INC-006">006 · Quote schema change</option>
+      <option value="INC-007">007 · Merchant settings</option>
+      <option value="INC-009">009 · Payment pool timeout</option>
+      <option value="INC-008">008 · Incomplete telemetry</option>
+    </select></label>
+    <div class="pair"><label>Release<select id="version"><option>v18</option><option>v17</option></select></label>
+    <label>Product<select id="sku"><option value="mug">Mug · ₹12</option><option value="bag">Bag · ₹25</option></select></label></div>
+    <button id="run">Run checkout →</button>
+    <p id="notice" role="status"></p>
+  </form>
+  <section>
+    <h2>Order evidence</h2>
+    <div id="placeholder"><b>No order yet</b><p>Start with a healthy checkout, then change the scenario to compare the results.</p></div>
+    <div id="result" hidden>
+      <div id="outcome"></div>
+      <dl><dt>Order</dt><dd id="id"></dd><dt>Trace</dt><dd id="trace_id"></dd><dt>Build</dt><dd id="revision"></dd></dl>
+      <h3>Service timeline</h3>
+      <ol id="events"></ol>
+      <h3>Payment records</h3>
+      <ul id="payments"></ul>
+    </div>
+  </section>
+  </div>
+</main>
+</body></html>

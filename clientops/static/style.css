@@ -1,0 +1,31 @@
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#1b2420;background:#f6f8f5}
+*{box-sizing:border-box}
+header{background:#102a23;color:#fff;display:flex;align-items:center;gap:1rem;padding:.9rem max(4vw,1rem)}
+header span{color:#d6e7dd}header a{margin-left:auto;color:#d6e7dd}
+main{max-width:980px;margin:2.7rem auto;padding:0 1rem 3rem}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;line-height:1.13;margin:.45rem 0}
+.intro{color:#45564e}.tag{color:#195944;font-size:.8rem;font-weight:800;letter-spacing:.12em}
+form,article,section{background:#fff;border:1px solid #dbe4df;border-radius:.75rem;padding:1rem}
+form{display:grid;gap:.85rem;margin:1.4rem 0}
+label{display:grid;gap:.25rem;font-weight:650}
+input,select,textarea,button{font:inherit;border:1px solid #bfcfc6;border-radius:.4rem;padding:.65rem;width:100%}
+button{color:#fff;background:#195944;border-color:#195944;font-weight:700;cursor:pointer}
+button:disabled{opacity:.7;cursor:wait}#status{margin:0;min-height:1.55rem}
+.layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+#engineering{margin-top:1rem}
+#qa-detail{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f5;padding:.8rem}
+#qa-detail:empty{display:none}
+li{overflow-wrap:anywhere}
+li+li{margin-top:.55rem}
+#reviews{background:#fff;border:1px solid #c3d5cb;border-radius:12px;padding:1rem;margin-top:1rem}
+#reviews summary{cursor:pointer;color:#195944;font-weight:700}
+.review-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.review-actions button{width:auto}
+#queue{display:grid;gap:.4rem;margin:1rem 0}
+#queue button,.review-actions button:not([value="approved"]){color:#195944;background:#eff6f1;text-align:left;border:1px solid #b8cec2}
+#queue button[aria-current="true"]{border:2px solid #195944}
+#inspection pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem;background:#f6f8f5}
+#risk{background:#fff4d9;border-left:4px solid #bb7617;padding:.65rem}
+#inspection h3{margin-bottom:.3rem}
+#review-outcome,#review-status{overflow-wrap:anywhere}
+[hidden] { display: none !important; }

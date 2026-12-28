@@ -1,0 +1,11 @@
+# Optional dedicated rootless engine. Never pass the host Docker socket into the API.
+services:
+  api:
+    build:
+      target: remote-sandbox
+    environment:
+      DOCKER_HOST: tcp://${SANDBOX_HOST:?Set the dedicated engine hostname}:2376
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /run/clientops-engine
+    volumes:
+      - ./state/engine:/run/clientops-engine:ro
